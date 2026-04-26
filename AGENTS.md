@@ -15,8 +15,8 @@ Last verified: 2026-04-26
 1. 작업 시작 전에 `pnpm exec-plan:create "<title>"`를 실행한다.
 2. 생성된 파일은 [docs/exec-plans/active](./docs/exec-plans/active)에 둔다.
 3. 계획에는 목표, 변경 예상 파일, 실행 순서, 검증 방법, 완료 기준을 적는다.
-4. EXEC_PLAN에 `State` 필드를 추가하거나 `Active`, `Completed` 같은 상태 값을 관리하지 않는다.
-5. EXEC_PLAN의 완료 여부는 파일 위치로만 판단한다. `active`에 있으면 진행 중이고, `completed`에 있으면 완료이다.
+4. 구현을 시작할 때 `State`를 `Active`로 둔다.
+5. EXEC_PLAN의 완료 여부는 `State`와 파일 위치를 함께 본다. `active` 폴더의 `State: Completed`는 완료 이동 대기 상태이고, `completed` 폴더에 있으면 완료 보관 상태이다.
 
 ### 2. 구현
 
@@ -43,14 +43,14 @@ Last verified: 2026-04-26
 
 1. 완료 기준을 충족하면 EXEC_PLAN의 진행 로그와 검증 결과를 갱신한다.
 2. EXEC_PLAN을 직접 completed 폴더로 이동하지 않는다.
-3. EXEC_PLAN의 `State`를 `Completed`로 바꾸지 않는다.
-4. completed 폴더 이동은 push 시 husky가 실행하는 자동화가 수행한다.
+3. 완료 이동 대상임을 표시하기 위해 EXEC_PLAN의 `State`를 `Completed`로 바꾼다.
+4. completed 폴더 이동은 post-commit hook의 `pnpm exec-plan:post-commit` 스크립트가 수행한다.
 
 ## Automation Rules
 
 - 반복되는 EXEC_PLAN 작업은 먼저 `scripts/`에 스크립트로 만든다.
 - pre-commit hook은 코드 변경 commit에 active EXEC_PLAN이 있는지 확인한다.
-- push 시 husky 자동화는 완료 조건을 충족한 active EXEC_PLAN을 completed로 이동한다.
+- post-commit hook은 `State: Completed`인 active EXEC_PLAN을 completed로 이동한다.
 - hook에서 실패한 검증은 우회하지 말고 원인을 수정한다.
 
 ## Source of Truth
