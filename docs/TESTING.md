@@ -1,33 +1,22 @@
 # Testing
 
-## Current Commands
+Last verified: 2026-04-26
 
-```bash
-pnpm docs:validate
-pnpm lint
-pnpm build
-```
+## 현재 도구
 
-## Current Coverage
+- lint: [../eslint.config.mjs](../eslint.config.mjs)
+- typecheck: `pnpm typecheck`
+- unit/component test: [../vitest.config.mts](../vitest.config.mts)
+- e2e test: [../playwright.config.ts](../playwright.config.ts)
+- build: `pnpm build`
 
-- ESLint is configured with Next.js core web vitals and TypeScript rules.
-- `next build` provides production build and type integration checks.
-- `scripts/validate-docs.mjs` verifies required documentation files exist and
-  are not empty.
+## 현재 상태
 
-## Missing Test Layers
+- 테스트 파일은 아직 없다.
+- `pnpm test`는 초기 상태를 위해 `--passWithNoTests`를 사용한다.
 
-Unknown / Needs verification:
+## 확인 필요
 
-- Unit test runner.
-- Component test runner.
-- End-to-end/browser test runner.
-- Accessibility automation.
-- CI execution environment.
-
-## Suggested Future Additions
-
-- Add unit tests when reusable logic appears.
-- Add component or browser tests when UI behavior becomes interactive.
-- Add CI that runs `pnpm docs:validate`, `pnpm lint`, and `pnpm build`.
-- Add a smoke test for `/` once the starter page becomes product UI.
+- 첫 제품 동작에 대한 테스트 위치
+- accessibility 자동 테스트 여부
+- CI test matrix

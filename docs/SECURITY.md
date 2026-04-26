@@ -1,30 +1,21 @@
 # Security
 
-## Current State
+Last verified: 2026-04-26
 
-No auth, API routes, persistence, external network calls, or secret-handling code
-was found in the current repository tree.
+## 현재 사실
 
-## Baseline Rules
+- project source에서 `process.env.*` 참조를 찾지 못했다.
+- 인증, 세션, API SDK, route handler는 없다.
+- Client Component는 검증 시점에 없다.
 
-- Never expose secrets to Client Components.
-- Only variables prefixed with `NEXT_PUBLIC_` may be intentionally visible in the
-  browser.
-- Keep server-only code in server files and consider `server-only` when shared
-  modules are introduced.
-- Validate and sanitize all untrusted input before use.
-- Avoid `dangerouslySetInnerHTML`; if required, document the source and
-  sanitization strategy.
-- Use `rel="noopener noreferrer"` on external links opened with `target="_blank"`.
+## 최소 기준
 
-## Dependency Hygiene
+- secret은 client bundle, 문서, log, generated file에 넣지 않는다.
+- 비공개 env var는 서버 경계에서만 읽는다.
+- `NEXT_PUBLIC_` env var는 공개 값일 때만 사용한다.
 
-- Prefer well-maintained packages with clear need.
-- Run lint and build after dependency changes.
-- Review transitive risk before adding auth, storage, parsing, or crypto
-  dependencies.
+## 확인 필요
 
-## Unknown / Needs verification
-
-- Threat model, data classification, auth provider, CSP, deployment platform,
-  logging policy, and secret management are not yet defined.
+- 인증/세션 모델
+- API boundary
+- logging 정책

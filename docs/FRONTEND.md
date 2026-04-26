@@ -1,44 +1,24 @@
-# Frontend Guide
+# Frontend
 
-## Framework
+Last verified: 2026-04-26
 
-- This app uses Next.js `16.2.4` with the App Router.
-- Read relevant files in `node_modules/next/dist/docs/` before changing routing,
-  layouts, pages, rendering boundaries, CSS, images, or build behavior.
-- `app/layout.tsx` is the root layout and must keep `html` and `body` tags.
-- `app/page.tsx` is the root route at `/`.
+## 현재 사실
 
-## Server and Client Components
+- Next.js App Router를 사용한다.
+- React 19와 TypeScript strict mode를 사용한다.
+- 루트 레이아웃은 [../app/layout.tsx](../app/layout.tsx)다.
+- 홈 라우트는 [../app/page.tsx](../app/page.tsx)다.
+- 전역 스타일은 [../app/globals.css](../app/globals.css)다.
 
-- Components are Server Components by default.
-- Add `"use client"` only when using state, event handlers, effects, browser
-  APIs, custom client hooks, or client-only third-party widgets.
-- Keep server-only logic out of Client Components.
-- Props passed from Server Components to Client Components must be serializable.
+## 확인된 경계
 
-## Routing
+- 기본은 Server Component다.
+- 검증 시점에 Client Component, Server Action, route handler, middleware는 없다.
+- TanStack Query와 API SDK는 없다.
 
-- Folders inside `app/` define URL segments.
-- A route becomes public only when a segment has `page.tsx` or `route.ts`.
-- Use nested `layout.tsx` files for shared UI across route segments.
-- Use route groups only when organization should not affect the URL path.
+## 확인 필요
 
-## Styling
-
-- Tailwind CSS v4 is available through `app/globals.css` and
-  `postcss.config.mjs`.
-- Keep global CSS limited to tokens, resets, and truly global rules.
-- Prefer Tailwind utilities for component styles.
-- Use CSS Modules only when utilities are not expressive enough or when scoped
-  custom CSS is clearer.
-
-## Images and Assets
-
-- Use `next/image` for images when possible.
-- Put static assets in `public/`.
-- Give all meaningful images descriptive `alt` text.
-
-## Unknown / Needs verification
-
-- No component library, design token package, state library, form library, or
-  data-fetching convention exists yet.
+- 제품 route
+- 데이터 fetching 방식
+- form 처리 방식
+- 인증/세션 경계

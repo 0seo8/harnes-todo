@@ -1,31 +1,21 @@
 # Quality
 
-## Baseline
+Last verified: 2026-04-26
 
-- TypeScript strict mode is enabled.
-- ESLint uses Next.js core web vitals and TypeScript presets.
-- Docs validation is available through `pnpm docs:validate`.
-- Build verification is available through `pnpm build`.
+이 문서는 점검 관점이다. 점수나 특정 개발 방식을 강제하지 않는다.
 
-## Coding Standards
+## 볼 것
 
-- Match the existing project structure before adding new folders.
-- Keep components small and purpose-driven.
-- Prefer Server Components unless interactivity requires a Client Component.
-- Keep side effects and browser APIs out of server-rendered code.
-- Prefer explicit data shapes over `any`.
-- Keep docs and scripts in sync with actual behavior.
+- 동작이 요청과 맞는가
+- 타입 오류가 없는가
+- 위험한 부분에 테스트나 다른 검증이 있는가
+- UI가 키보드와 스크린리더 사용을 방해하지 않는가
+- `app -> components -> lib` 경계를 불필요하게 깨지 않는가
+- 오류, 빈 상태, 로딩 상태가 사용자에게 설명 가능한가
+- 문서가 현재 코드와 맞는가
 
-## Review Focus
+## 사용법
 
-- Broken routes or incorrect App Router file conventions.
-- Over-broad `"use client"` boundaries.
-- Secrets or server-only logic exposed to the client.
-- Missing loading, error, empty, or disabled states for new interactive flows.
-- Unverified commands or stale documentation.
-
-## Unknown / Needs verification
-
-- Formatter command is not defined.
-- CI quality gates are not configured.
-- Code ownership and review policy are not defined.
+- PR 전 self-review의 참고 자료로 사용한다.
+- 반복되는 문제만 테스트, lint, validation script로 승격한다.
+- 팀 취향이나 개인 작업 방식을 강제 규칙으로 만들지 않는다.

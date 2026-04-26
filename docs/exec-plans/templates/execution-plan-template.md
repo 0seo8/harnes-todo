@@ -1,63 +1,80 @@
 # Execution Plan: <Title>
 
+Last verified: 2026-04-26
+
+## Status
+
+- State: Draft | Active | Blocked | Completed | Superseded
+- Owner:
+- Created:
+- Last updated:
+- Related issue / PR:
+
 ## Goal
 
-Describe the concrete outcome.
+이 작업이 달성할 결과를 적는다.
 
 ## Non-goals
 
-List what this plan will not change.
+이번 작업에서 하지 않을 일을 적는다.
 
 ## Context
 
-Repository facts, relevant docs, dependencies, and constraints.
+관련 코드, 문서, 제약을 적는다.
 
 ## Current Behavior
 
-What the code does today.
+현재 동작을 코드 경로와 함께 적는다.
 
 ## Target Behavior
 
-What should be true after the change.
+목표 동작을 검증 가능한 형태로 적는다.
 
-## Files to Inspect
+## Constraints
 
-- `path/to/file`
-
-## Files Expected to Change
-
-- `path/to/file`
-
-## Step-by-step Plan
-
-1. First step.
-2. Next step.
-3. Final implementation step.
-
-## Verification Plan
-
-- `pnpm docs:validate`
-- `pnpm lint`
-- `pnpm build`
+기술, 일정, 호환성, 보안 제약을 적는다.
 
 ## Risks
 
-- Unknown / Needs verification.
+실패 가능성과 영향을 적는다.
+
+## Files to Inspect
+
+- `<path>`
+
+## Files Expected to Change
+
+- `<path>`
+
+## Step-by-step Plan
+
+1. 조사한다.
+2. 구현한다.
+3. 검증한다.
+4. 문서를 갱신한다.
+
+## Verification Plan
+
+- `pnpm agent:check`
 
 ## Rollback Plan
 
-Describe how to revert or disable the change.
+되돌릴 방법을 적는다.
 
 ## Progress Log
 
-- Not started.
+- `<date>`: 시작 전.
+
+## Decision Log
+
+- `<date>`: 결정 내용.
 
 ## Open Questions
 
-- Unknown / Needs verification.
+- Unknown / Needs verification:
 
 ## Completion Criteria
 
-- Goal is met.
-- Verification plan is complete or blocked items are documented.
-- Docs are updated where needed.
+- 목표 동작이 구현됐다.
+- 검증이 통과했다.
+- 문서와 계획이 갱신됐다.

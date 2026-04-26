@@ -1,37 +1,21 @@
 # Design System
 
-## Current State
+Last verified: 2026-04-26
 
-There is no dedicated design system yet. The app currently uses the default
-Next.js starter UI, Tailwind utilities, and a small set of global CSS variables.
+## 현재 사실
 
-## Existing Tokens
+- shadcn 설정은 [../components.json](../components.json)에 있다.
+- 토큰과 Tailwind v4 설정은 [../app/globals.css](../app/globals.css)에 있다.
+- 재사용 UI는 [../components/ui](../components/ui)에 둔다.
+- 현재 재사용 컴포넌트는 [Button](../components/ui/button.tsx)이다.
 
-Defined in `app/globals.css`:
+## 확인된 경계
 
-- `--background`
-- `--foreground`
-- Tailwind inline theme bindings:
-  - `--color-background`
-  - `--color-foreground`
-  - `--font-sans`
-  - `--font-mono`
+- `components/ui`는 앱 독립적인 UI를 둔다.
+- class 병합은 [../lib/utils.ts](../lib/utils.ts)의 `cn`을 사용한다.
 
-Fonts are loaded in `app/layout.tsx`:
+## 확인 필요
 
-- `Geist` as `--font-geist-sans`
-- `Geist_Mono` as `--font-geist-mono`
-
-## UI Principles
-
-- Keep UI simple until product requirements are known.
-- Prefer accessible semantic HTML before custom abstractions.
-- Use clear focus states and keyboard-operable controls.
-- Avoid adding a component library until repeated patterns justify it.
-- Keep colors and spacing consistent with Tailwind utilities unless a documented
-  token exists.
-
-## Unknown / Needs verification
-
-- Brand colors, typography scale, spacing scale, component variants, icon set,
-  motion rules, and accessibility targets are not yet defined.
+- Storybook 사용 여부
+- 컴포넌트 추가 기준
+- visual regression 방식

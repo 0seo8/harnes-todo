@@ -1,122 +1,78 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# AGENTS.md
 
-This repo uses Next.js 16.2.4. APIs, conventions, and file structure may differ
-from older Next.js knowledge. Before editing Next.js code, read the relevant
-guide in `node_modules/next/dist/docs/` and heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+Last verified: 2026-04-26
 
-# Harness Engineering System v1
+에이전트용 짧은 목차다. 자세한 설명은 링크된 문서를 기준으로 한다.
 
 ## Purpose
 
-- Give Codex a compact map for understanding, planning, implementing, verifying,
-  and reviewing changes in this repository.
-- Keep this file short. Put durable details in `docs/`.
-- Mark uncertain facts as `Unknown / Needs verification`.
+- 리포지터리 구조, 검증 명령, 변경 기록 위치를 빠르게 찾는다.
+- 팀원의 개발 방식을 강제하지 않는다.
 
-## First Steps
+## First 10 Minutes in This Repository
 
-- Inspect `package.json`, `app/`, `public/`, root config files, and any new CI
-  files before planning.
-- Use PowerShell-native commands if `rg` is unavailable or blocked.
-- Read the relevant Next.js docs from `node_modules/next/dist/docs/` before
-  changing App Router, routing, rendering, CSS, image, or build behavior.
-- Check for user changes before editing. This workspace may not expose `.git`.
-- Prefer small, scoped edits that match the existing project shape.
+- 패키지 매니저: `pnpm`
+- 구조: [ARCHITECTURE.md](./ARCHITECTURE.md)
+- 문서 색인: [docs/README.md](./docs/README.md)
+- 검증: [docs/harness/verification-loop.md](./docs/harness/verification-loop.md)
 
 ## Source of Truth
 
-- Runtime: Next.js `16.2.4`, React `19.2.4`, TypeScript, Tailwind CSS v4.
-- Package manager files indicate pnpm usage.
-- This workspace may not expose the `.git` directory to Codex.
-- App router entry points: `app/layout.tsx`, `app/page.tsx`.
-- Global styles: `app/globals.css`.
-- Static assets: `public/`.
-- Scripts: `package.json`.
-- Architecture overview: `ARCHITECTURE.md`.
-- Detailed engineering docs: `docs/`.
-- Harness workflow docs: `docs/harness/`.
+- 현재 동작: 코드
+- 명령어: [package.json](./package.json)
+- 구조와 경계: [ARCHITECTURE.md](./ARCHITECTURE.md)
+- 작업 기록: [docs/exec-plans](./docs/exec-plans/README.md), [docs/DECISIONS.md](./docs/DECISIONS.md), [docs/TECH_DEBT.md](./docs/TECH_DEBT.md)
 
-## How to Plan
+## How to Work
 
-- Start by writing the goal, non-goals, touched files, risks, and verification
-  commands.
-- Inspect current files before proposing new abstractions.
-- Name the exact commands that will prove the change.
-- For multi-step work, use `docs/exec-plans/templates/execution-plan-template.md`.
-- Identify whether a change is routing, rendering, styling, data, config, docs,
-  or tooling.
-- List unknowns instead of inventing missing product, CI, deployment, or testing
-  details.
-- Keep plans short enough to execute and update as facts change.
+- 먼저 관련 코드와 문서를 확인한다.
+- 확실한 사실만 문서와 스크립트로 고정한다.
+- 취향이나 방식은 강제 규칙으로 만들지 않는다.
 
-## How to Implement
+## Planning Rules
 
-- Follow existing App Router conventions: folders define route segments; `page`
-  files expose routes; `layout` files wrap segments.
-- Keep root configuration files minimal unless a real requirement appears.
-- Prefer colocated code only when it belongs to a route segment.
-- Prefer top-level shared folders only after shared code exists.
-- Components are Server Components by default. Add `"use client"` only for state,
-  event handlers, effects, browser APIs, or client-only hooks.
-- Keep global CSS in `app/globals.css`; prefer Tailwind utilities for component
-  styling and CSS Modules only when utilities are insufficient.
-- Use `next/image` for local and remote images unless there is a concrete reason
-  not to.
-- Keep secrets on the server. Only `NEXT_PUBLIC_` variables may be exposed to the
-  browser.
-- Update docs when behavior, architecture, commands, or conventions change.
+- 작은 작업은 인라인 계획으로 충분하다.
+- 복잡하거나 위험한 작업은 [docs/exec-plans/active](./docs/exec-plans/active)에 계획을 남긴다.
 
-## How to Verify
+## Implementation Rules
 
-- Run the narrowest useful checks first, then broaden before finishing.
-- If `pnpm` is unavailable in the shell, try local binaries and record the
-  limitation.
-- Current baseline commands:
-  - `pnpm docs:validate`
-  - `pnpm lint`
-  - `pnpm build`
-- If a command cannot run, record the reason and the residual risk.
-- For UI changes, inspect the app in a browser after starting `pnpm dev` when
-  feasible.
-- See `docs/harness/verification-loop.md` and `docs/TESTING.md`.
+- 현재 경계: `app -> components -> lib`
+- 재사용 UI: `components/ui`
+- 공유 유틸: `lib`
+- 새 경계가 생기면 [ARCHITECTURE.md](./ARCHITECTURE.md)를 갱신한다.
 
-## How to Review
+## Verification Rules
 
-- Review diffs before reporting completion.
-- Re-read touched docs for stale claims.
-- Check that any new script works in this repository, not just in theory.
-- Look for behavior regressions, server/client boundary mistakes, accessibility
-  issues, missing validation, broken routes, build failures, and stale docs.
-- Confirm that changed docs match changed code.
-- Use `docs/harness/review-loop.md` for the PR-ready checklist.
+- 기본 확인: `pnpm agent:check`
+- 문서 확인: `pnpm agent:docs`
+- 테스트: `pnpm agent:test`
+- 빌드: `pnpm agent:build`
 
-## When to Update Docs
+## Pull Request Rules
 
-- Update `ARCHITECTURE.md` when app structure, runtime boundaries, or data flow
-  changes.
-- Update `docs/FRONTEND.md` and `docs/DESIGN_SYSTEM.md` when UI patterns or
-  tokens change.
-- Update `docs/TESTING.md` and `docs/QUALITY.md` when commands, tooling, or
-  quality gates change.
-- Update `docs/SECURITY.md` when auth, secrets, network calls, storage, or data
-  handling changes.
-- Update harness docs when agent workflow, verification, review, or prompt
-  patterns change.
+- 변경 의도, 주요 변경, 실행한 검증, 남은 위험을 적는다.
+- 실행하지 못한 검증은 이유를 적는다.
+
+## Documentation Rules
+
+- 오래될 수 있는 핵심 문서에는 `Last verified`를 둔다.
+- 코드와 맞지 않는 문서는 수정하거나 확인 필요로 표시한다.
+
+## Escalation Rules
+
+- 파괴적 작업, 보안/인증/배포/데이터 손실 위험은 사람에게 확인한다.
+- 검증 스크립트는 확인 가능한 사실만 실패 처리한다.
 
 ## Important Links
 
-- `ARCHITECTURE.md`
-- `docs/README.md`
-- `docs/FRONTEND.md`
-- `docs/DESIGN_SYSTEM.md`
-- `docs/TESTING.md`
-- `docs/QUALITY.md`
-- `docs/SECURITY.md`
-- `docs/EXECUTION_PLANS.md`
-- `docs/harness/agent-workflow.md`
-- `docs/harness/verification-loop.md`
-- `docs/harness/review-loop.md`
-- `docs/harness/prompt-patterns.md`
-- `docs/exec-plans/templates/execution-plan-template.md`
+- [ARCHITECTURE.md](./ARCHITECTURE.md)
+- [docs/README.md](./docs/README.md)
+- [docs/FRONTEND.md](./docs/FRONTEND.md)
+- [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md)
+- [docs/QUALITY.md](./docs/QUALITY.md)
+- [docs/RELIABILITY.md](./docs/RELIABILITY.md)
+- [docs/SECURITY.md](./docs/SECURITY.md)
+- [docs/TESTING.md](./docs/TESTING.md)
+- [docs/EXECUTION_PLANS.md](./docs/EXECUTION_PLANS.md)
+- [docs/DECISIONS.md](./docs/DECISIONS.md)
+- [docs/TECH_DEBT.md](./docs/TECH_DEBT.md)
