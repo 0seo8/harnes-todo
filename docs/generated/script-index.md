@@ -16,7 +16,12 @@ Last verified: 2026-04-26
 | `dev` | `next dev` |
 | `docs:generate` | `node scripts/generate-docs.mjs` |
 | `docs:validate` | `node scripts/validate-docs.mjs` |
+| `exec-plan:complete` | `node scripts/complete-exec-plan.mjs` |
+| `exec-plan:create` | `node scripts/create-exec-plan.mjs` |
+| `exec-plan:post-commit` | `node scripts/post-commit-exec-plan.mjs` |
+| `exec-plan:verify` | `node scripts/verify-exec-plan.mjs` |
 | `lint` | `eslint` |
+| `prepare` | `husky` |
 | `start` | `next start` |
 | `test` | `vitest run --passWithNoTests` |
 | `test:e2e` | `playwright test` |

@@ -12,7 +12,7 @@ Last verified: 2026-04-26
 
 ## Goal
 
-이 작업이 달성할 결과를 적는다.
+작업이 완료되었을 때 달라져야 하는 결과를 적는다.
 
 ## Non-goals
 
@@ -20,27 +20,7 @@ Last verified: 2026-04-26
 
 ## Context
 
-관련 코드, 문서, 제약을 적는다.
-
-## Current Behavior
-
-현재 동작을 코드 경로와 함께 적는다.
-
-## Target Behavior
-
-목표 동작을 검증 가능한 형태로 적는다.
-
-## Constraints
-
-기술, 일정, 호환성, 보안 제약을 적는다.
-
-## Risks
-
-실패 가능성과 영향을 적는다.
-
-## Files to Inspect
-
-- `<path>`
+관련 코드, 문서, 제약 조건을 적는다.
 
 ## Files Expected to Change
 
@@ -59,22 +39,18 @@ Last verified: 2026-04-26
 
 ## Rollback Plan
 
-되돌릴 방법을 적는다.
+문제가 생겼을 때 되돌리는 방법을 적는다.
 
 ## Progress Log
 
-- `<date>`: 시작 전.
-
-## Decision Log
-
-- `<date>`: 결정 내용.
+- `<date>`: 시작.
 
 ## Open Questions
 
-- Unknown / Needs verification:
+- 추가로 확인할 항목:
 
 ## Completion Criteria
 
-- 목표 동작이 구현됐다.
-- 검증이 통과했다.
-- 문서와 계획이 갱신됐다.
+- 목표 동작이 구현된다.
+- 검증이 통과한다.
+- 필요한 문서가 갱신된다.
